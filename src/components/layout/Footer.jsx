@@ -7,7 +7,7 @@ export default function Footer() {
       <p className="text-[11px] tracking-[0.15em] uppercase text-slate-600 italic mb-5">
         Follow along with me
       </p>
-      <div className="flex gap-3 justify-center mb-6">
+      <div className="flex gap-6 justify-center mb-6">
         {SOCIALS.map(({ label, href, full }) => (
           <motion.a key={label} href={href} target="_blank" rel="noreferrer" title={full}
             whileHover={{ scale: 1.15, backgroundColor: "#c9843a" }} whileTap={{ scale: 0.9 }}

@@ -17,8 +17,7 @@ import Skills        from "./components/sections/Skills";
 import Process       from "./components/sections/Process";
 import Contact       from "./components/sections/Contact";
 
-// Styles
-import "./styles/globals.css";
+
 
 /* ── Loading Screen ────────────────────────────────────────────────────────── */
 function Loading() {

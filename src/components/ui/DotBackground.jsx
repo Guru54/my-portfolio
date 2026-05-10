@@ -54,6 +54,20 @@ export default function DotBackground({ dark = true }) {
           ctx.lineWidth = 0.6; ctx.stroke();
         }
       }));
+      // cursor lines
+dots.forEach((d) => {
+  const dist = Math.hypot(d.x - mouse.x, d.y - mouse.y);
+
+  if (dist < 140) {
+    ctx.beginPath();
+    ctx.moveTo(d.x, d.y);
+    ctx.lineTo(mouse.x, mouse.y);
+
+    ctx.strokeStyle = `rgba(${dark ? "255,255,255" : "26,39,68"}, ${1 - dist / 140})`;
+    ctx.lineWidth = 0.8;
+    ctx.stroke();
+  }
+});
 
       // dots
       dots.forEach((d) => {

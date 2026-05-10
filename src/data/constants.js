@@ -1,9 +1,41 @@
+import {
+  FaGithub,
+  FaLinkedin,
+  FaYoutube,
+  FaEnvelope,
+} from "react-icons/fa";
+
+import { SiLeetcode } from "react-icons/si";
+
 export const BADGES = ["React", "Node.js", "MongoDB", "Express", "Socket.io", "DSA"];
 
 export const SOCIALS = [
-  { label: "gh", full: "GitHub",   href: "https://github.com" },
-  { label: "in", full: "LinkedIn", href: "https://linkedin.com" },
-  { label: "tw", full: "Twitter",  href: "https://twitter.com" },
+  {
+    icon: FaGithub,
+    full: "GitHub",
+    href: "https://github.com/Guru54",
+  },
+  {
+    icon: FaLinkedin,
+    full: "LinkedIn",
+    href: "YOUR_LINKEDIN",
+  },
+  {
+    icon: SiLeetcode,
+    full: "LeetCode",
+    href: "YOUR_LEETCODE",
+  },
+  {
+    icon: FaYoutube,
+    full: "YouTube",
+    href: "YOUR_YOUTUBE",
+  },
+];
+
+export const CONTACT_LINKS = [
+  { icon: FaEnvelope, label: "Email",    href: "mailto:gurudasbhardwaj455@gmail.com" },
+  { icon: FaLinkedin, label: "LinkedIn", href: "https://www.linkedin.com/in/gurudas-bhardwaj-5a428b277/" },
+  { icon: FaGithub,   label: "GitHub",   href: "https://github.com/Guru54" },
 ];
 
 export const STEPS = [

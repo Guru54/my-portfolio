@@ -2,109 +2,79 @@
 @import "tailwindcss";
 
 @custom-variant dark (&:where(.dark, .dark *));
-@layer base {
-  html {
-    scroll-behavior: smooth;
-  }
-  
-  body {
-    font-family: 'DM Sans', system-ui, sans-serif;
-    transition: background-color 0.3s ease, color 0.3s ease;
-  }
-  
-  .font-serif {
-    font-family: 'Fraunces', Georgia, serif !important;
-  }
-}
 
-@layer components {
-  /* scroll progress */
-  .scroll-prog {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 2.5px;
-    background: #c9843a;
-    transform-origin: left;
-    z-index: 999;
-    pointer-events: none;
-  }
-  
-  /* custom cursor */
-  .cur-dot {
-    position: fixed;
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: #c9843a;
-    pointer-events: none;
-    z-index: 9998;
-    transform: translate(-50%, -50%);
-    transition: left 0.05s, top 0.05s;
-  }
-  
-  .cur-ring {
-    position: fixed;
-    width: 30px;
-    height: 30px;
-    border-radius: 50%;
-    border: 1.5px solid #c9843a;
-    pointer-events: none;
-    z-index: 9997;
-    transform: translate(-50%, -50%);
-    transition: left 0.12s ease, top 0.12s ease;
-  }
-  
-  @media (max-width: 768px) {
-    .cur-dot,
-    .cur-ring {
-      display: none;
-    }
-  }
-  
-  .pulse-green {
-    animation: pulse-green 2s infinite;
-  }
-  
-  .load-bar {
-    animation: lp 2.3s ease forwards;
-  }
+html {
+  scroll-behavior: smooth;
+  font-family: 'DM Sans', system-ui, sans-serif;
 }
-
-@layer utilities {
-  @keyframes pulse-green {
-    0%,
-    100% {
-      opacity: 1;
-      transform: scale(1);
-    }
-    50% {
-      opacity: 0.6;
-      transform: scale(0.85);
-    }
-  }
+ 
+.font-serif {
+  font-family: 'Fraunces', Georgia, serif !important;
+}
+ 
+/* ── Custom Cursor ── */
+.cur-dot {
+  position: fixed;
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: #c9843a;
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%, -50%);
   
-  @keyframes lp {
-    from {
-      width: 0;
-    }
-    to {
-      width: 100%;
-    }
-  }
 }
-
-/* scrollbar styling */
-::-webkit-scrollbar {
-  width: 5px;
+ 
+.cur-ring {
+  position: fixed;
+  width: 30px; height: 30px;
+  border-radius: 50%;
+  border: 1.5px solid #c9843a;
+  pointer-events: none;
+  z-index: 9997;
+  transform: translate(-50%, -50%);
+  
 }
-
-::-webkit-scrollbar-track {
-  background: transparent;
+ 
+@media (max-width: 768px) {
+  .cur-dot, .cur-ring { display: none; }
 }
-
-::-webkit-scrollbar-thumb {
-  background: #c9843a55;
-  border-radius: 10px;
+ 
+/* ── Loading bar animation ── */
+@keyframes lp {
+  from { width: 0; }
+  to   { width: 100%; }
+}
+.load-bar { animation: lp 2.3s ease forwards; }
+ 
+/* ── Pulse green dot ── */
+@keyframes pulse-green {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.6; transform: scale(0.85); }
+}
+.pulse-green { animation: pulse-green 2s infinite; }
+ 
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #c9843a55; border-radius: 10px; }
+ 
+/* ── line-clamp utility (if Tailwind version doesn't support it) ── */
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+/* favicon to circle */
+.favicon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+@keyframes kenBurns {
+  0%   { transform: scale(1)    translate(0%, 0%); }
+  33%  { transform: scale(1.08) translate(-1.5%, 0.5%); }
+  66%  { transform: scale(1.05) translate(1%, -1%); }
+  100% { transform: scale(1)    translate(0%, 0%); }
 }

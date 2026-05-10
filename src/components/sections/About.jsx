@@ -6,14 +6,14 @@ import SectionHeader from "../ui/SectionHeader";
 const QUICK_FACTS = [
   { icon: "🎓", label: "Education", val: "B.Tech CS" },
   { icon: "📍", label: "Location",  val: "India" },
-  { icon: "💼", label: "Status",    val: "Open to Work" },
+  { icon: "💼", label: "Status",    val: "Open to Internships" },
   { icon: "🌐", label: "Preferred", val: "Remote / On-site" },
 ];
 
 const PARAS = [
-  "I started my journey as a curious learner exploring how websites work. From building simple UI clones to developing full-stack applications, I gradually discovered my passion for problem-solving and system design.",
-  "Today, I specialize in the MERN stack and enjoy building products that are not just functional, but impactful. I believe in writing clean code, understanding fundamentals deeply, and continuously improving.",
-  "Currently, I am focused on strengthening my DSA skills and preparing for internship opportunities at top tech companies.",
+  "I'm a CS student who got genuinely hooked on one question: why do systems fail? Not in a pessimistic way — I just think the failure modes tell you more about how something works than the happy path ever does. That curiosity is what pulled me into backend systems, real-time architectures, and DSA.",
+  "I build full-stack apps with the MERN stack. Most of my interest lives on the backend — the part where distributed state gets legitimately hard and tradeoffs actually matter. But I also care about how things look and feel. Enough to redo a UI if it feels slightly off, even when it technically works.",
+  "When I'm not coding, I'm reading about space, new tech, philosophy, or whatever book I picked up recently. I play chess, follow Marvel, game occasionally, and spend way too much time thinking about questions that don't have clean answers. Turns out that's not so different from debugging a system at 2am.",
 ];
 
 export default function About() {

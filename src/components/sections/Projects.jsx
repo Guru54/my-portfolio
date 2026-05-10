@@ -25,15 +25,56 @@ function ProjectCard({ p, i }) {
         </div>
       )}
 
-      <div className={`relative p-7 bg-gradient-to-br ${p.cardBg} flex items-center justify-between`}>
-        <motion.span className="text-5xl inline-block select-none"
-          animate={{ y: [0, -6, 0] }} transition={{ duration: 3 + i * 0.4, repeat: Infinity, ease: "easeInOut" }}>
-          {p.icon}
-        </motion.span>
-        <span className="text-[10px] font-semibold px-2.5 py-1 rounded-full bg-white/60 dark:bg-black/30 border border-white/80 dark:border-white/10 text-gray-600 dark:text-slate-400 backdrop-blur-sm">
-          {p.category}
-        </span>
-      </div>
+ {/* Naya code — image with overlay */}
+<div className="relative overflow-hidden h-44">
+  {p.image ? (
+    <>
+      <img
+        src={p.image}
+        alt={p.title}
+        style={{ animationDelay: `${i * -2}s` }}  
+        className="w-full h-full object-cover
+          [animation:kenBurns_12s_ease-in-out_infinite]
+          group-hover:[animation-play-state:paused]"   
+      />
+      <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/5 to-transparent" />
+    </>
+  ) : (
+    <div className={`w-full h-full bg-gradient-to-br ${p.cardBg} flex items-center justify-center`}>
+      <motion.span className="text-5xl"
+        animate={{ y: [0, -6, 0] }}
+        transition={{ duration: 3 + i * 0.4, repeat: Infinity }}>
+        {p.icon}
+      </motion.span>
+    </div>
+  )}
+
+  {/* ⭐ Featured — bada, top-left
+  {p.featured && (
+    <div className="absolute top-3 left-3 z-20 flex items-center gap-1.5
+      px-2.5 py-1.5 rounded-lg backdrop-blur-md
+      bg-amber-500/20 border border-amber-500/50">
+      <span className="text-sm leading-none">⭐</span>
+      <span className="text-xs font-semibold text-amber-400 tracking-wide">Featured</span>
+    </div>
+  )} */}
+
+  {/* Category — top-right */}
+  <span className="absolute top-3 left-3 z-20 text-[10px] font-semibold px-2.5 py-1
+    rounded-full bg-black/45 border border-white/20 text-white/90 backdrop-blur-sm">
+    {p.category}
+  </span>
+
+  {/* Icon — bottom-left */}
+  {p.image && (
+    <motion.span
+      className="absolute bottom-2.5 left-3 z-20 text-2xl drop-shadow-lg"
+      animate={{ y: [0, -5, 0] }}
+      transition={{ duration: 3 + i * 0.4, repeat: Infinity }}>
+      {p.icon}
+    </motion.span>
+  )}
+</div>
 
       <div className="relative z-10 p-6 flex flex-col gap-4 flex-1">
         <div>
